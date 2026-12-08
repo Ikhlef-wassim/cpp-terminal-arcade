@@ -1,14 +1,36 @@
 # C++ Terminal Arcade: Rogue Crawler
 
-A lightweight 2D ASCII Rogue-style Dungeon Crawler engine written entirely in standard C++.
+A small ASCII dungeon crawler that runs in your terminal, written in a single C++ file with no libraries.
 
-## Features
-- Real-time immediate mode terminal character keyboard mapping mapping loops
-- High-efficiency programmatic layout collision grid bounding arrays
-- Independent localized file runtime with zero heavy framework configuration requirements
+Walk through the maze and collect all 4 gems (`.`) to win. Each gem is worth 100 points.
 
-## Compilation and Local Execution
-Compile and run the binary locally on macOS with a single line of text:
-```zsh
+```
+################
+#P         .   #
+#   #   ###### #
+#   ###      # #
+#   #   # .  # #
+# . #   ###### #
+#   #   #      #
+#   #      # . #
+#       ########
+################
+```
+
+## Controls
+- `W` `A` `S` `D` — move
+- `Q` — quit
+
+## How it works
+- Reads one key at a time without waiting for Enter, by switching the terminal out of canonical mode with `termios`.
+- Redraws the screen each turn with ANSI escape codes.
+- The level is a grid of strings; walls (`#`) block movement and gems are removed when collected.
+
+## Build and run
+Works on macOS and Linux (uses `termios`, so not native Windows):
+
+```sh
 clang++ -Wall -Wextra -std=c++17 main.cpp -o crawler && ./crawler
 ```
+
+`g++` works too: replace `clang++` with `g++`.
