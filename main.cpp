@@ -16,7 +16,7 @@ std::string map[MAP_H] = {
     "# . #   ###### #",
     "#   #   #      #",
     "#   #      # . #",
-    "#       ####### #",
+    "#       ########",
     "################"
 };
 
@@ -27,7 +27,7 @@ int totalGems = 4;
 
 char getKeyPress() {
     char buf = 0;
-    struct termios old = {0};
+    struct termios old{};
     if (tcgetattr(0, &old) < 0) perror("tcgetattr()");
     old.c_lflag &= ~ICANON;
     old.c_lflag &= ~ECHO;
